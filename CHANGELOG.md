@@ -2,6 +2,12 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.2.0] - 2026-12-23
+
+### Added
+
+- automate versions within each pull request
+
 ## [1.1.0] - 2026-12-23
 
 ### Added
