@@ -48,7 +48,6 @@ The portfolio is live on GitHub Pages at https://www.stephenpugliese.com. The ap
 - **Deployment source:** GitHub Actions (the Pages workflow deploys after a successful build on `master`).
 - **Custom domain:** `www.stephenpugliese.com` in repository Settings → Pages.
 - **Actions variables:** `SITE_URL=https://www.stephenpugliese.com` and `SITE_BASE=/`.
-- **DNS:** `www` CNAME points to `steveypugs.github.io`; the apex A records point to GitHub Pages at `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`.
 
 Domain registration and unrelated DNS records remain separate from hosting. See the [GitHub Pages custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) if the domain configuration changes.
 
