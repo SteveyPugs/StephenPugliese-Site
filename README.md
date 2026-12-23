@@ -8,10 +8,13 @@ Use Node 24 and npm.
 ```sh
 npm ci
 npm run dev
+npm run check:json
 npm run check
 npm run build
 npm run preview
 ```
+
+JSON files use two-space indentation and a final newline. Run `npm run format:json` before committing. CI runs `npm run check:json` to enforce this.
 
 Edit career and projects in `src/content.ts`. Pages live in `src/pages/`. The current monogram is deliberate until a current headshot is supplied. Add verified LinkedIn and preferred public contact details to the contact page before public launch.
 
