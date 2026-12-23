@@ -9,15 +9,19 @@
     "preview": "astro preview",
     "check": "astro check",
     "format:json": "node scripts/format-json.mjs",
-    "check:json": "node scripts/format-json.mjs --check"
+    "check:json": "node scripts/format-json.mjs --check",
+    "format": "prettier --write \"src/**/*.{astro,html,css,ts}\" \"scripts/**/*.mjs\" astro.config.mjs \".github/workflows/*.yml\" && npm run format:json",
+    "check:format": "prettier --check \"src/**/*.{astro,html,css,ts}\" \"scripts/**/*.mjs\" astro.config.mjs \".github/workflows/*.yml\""
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.0.0",
     "astro": "^7.5.3",
-    "tailwindcss": "^4.0.0",
-    "@tailwindcss/vite": "^4.0.0"
+    "tailwindcss": "^4.0.0"
   },
   "devDependencies": {
-    "typescript": "^6.0.0",
-    "@astrojs/check": "^0.9.0"
+    "@astrojs/check": "^0.9.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.0"
   }
 }
