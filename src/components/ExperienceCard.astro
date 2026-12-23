@@ -2,4 +2,4 @@
 import type { experience } from '../content';
 const { item } = Astro.props as { item: (typeof experience)[number] };
 ---
-<article class="experience-card"><div class="company-line"><div class="company-mark">{item.company.slice(0,1)}</div><div><h3>{item.company}</h3><p>{item.role}</p></div></div><span class="date">{item.date}</span><p class="description">{item.description}</p><ul class="tags">{item.tags.map(tag=><li>{tag}</li>)}</ul></article>
+<article class="experience-card"><div class="company-line"><div class="company-mark">{item.company.slice(0,1)}</div><div><h3>{item.company}</h3><p>{item.role}</p></div></div><span class="date">{item.date}</span><p class="description">{item.description}</p><ul class="responsibilities">{item.responsibilities.map(responsibility=><li>{responsibility}</li>)}</ul><ul class="tags">{item.tags.map(tag=><li>{tag}</li>)}</ul></article>

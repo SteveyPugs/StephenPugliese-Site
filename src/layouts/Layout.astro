@@ -31,7 +31,7 @@ const current = Astro.url.pathname;
     </div>
   </header>
   <main id="main"><slot /></main>
-  <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href={root}><span class="mark mini">SP<span>.</span></span><span>Stephen Pugliese</span></a><p>Engineering, people, and the work in between.</p></div><a href="https://github.com/SteveyPugs">GitHub ↗</a><small>© {new Date().getFullYear()} Stephen Pugliese</small></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href={root}><span class="mark mini">SP<span>.</span></span><span>Stephen Pugliese</span></a><p>Engineering, people, and the work in between.</p></div><div class="footer-social"><a href="https://www.linkedin.com/in/steveypugs">LinkedIn ↗</a><a href="https://github.com/SteveyPugs">GitHub ↗</a></div><small>© {new Date().getFullYear()} Stephen Pugliese</small></div></footer>
   <script>
     const theme = document.getElementById('theme-button');
     theme?.addEventListener('click', () => {
