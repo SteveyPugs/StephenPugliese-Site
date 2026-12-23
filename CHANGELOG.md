@@ -2,6 +2,12 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.4.0] - 2026-12-23
+
+### Added
+
+- showcase Fixy open-source library
+
 ## [1.3.1] - 2026-12-23
 
 ### Fixed

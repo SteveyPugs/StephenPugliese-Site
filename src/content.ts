@@ -34,6 +34,20 @@ export const experience = [
 ];
 export const projects = [
   {
+    title: 'Fixy',
+    category: 'Open-source library',
+    description:
+      'A Node.js package I created for parsing fixed-width text and files into structured data and generating fixed-width output from JavaScript objects. It supports configurable field widths, data types, and multi-level records.',
+    tags: ['Node.js', 'JavaScript', 'npm', 'MIT'],
+    href: 'https://github.com/SteveyPugs/fixy',
+    live: 'https://www.npmjs.com/package/fixy',
+    liveLabel: 'View on npm ↗',
+    screenshot: '',
+    alt: '',
+    install: 'npm install fixy',
+    preview: "fixy.parse({ map, options }, '21ABC\\n22DEF');\n\nfixy.unparse(map, rows);",
+  },
+  {
     title: 'Around the USA in 50 States',
     category: 'Family travel',
     description:
