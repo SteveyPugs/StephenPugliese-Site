@@ -2,6 +2,12 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.4.1] - 2026-12-23
+
+### Fixed
+
+- separate pull request validation from deployment
+
 ## [1.4.0] - 2026-12-23
 
 ### Added

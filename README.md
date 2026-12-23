@@ -47,9 +47,9 @@ Commit the prepared files with your changes, push the branch, and open the PR wi
 
 For same-repository PRs, the Prepare PR version workflow remains an automatic fallback: it calculates the expected release from the PR base, title and creation date, and commits only if the files differ. It does not execute PR code with write permissions. When the files are prepared before the PR opens, the bot has nothing to commit, so the initial build can validate them without a second approval.
 
-The required build validates the exact version and changelog against the current PR base. If the fallback bot does have to commit a correction, GitHub may require approval of the resulting workflow; approve it on the PR. Fork contributors must prepare the same files themselves using the local command (with `origin/master` pointing at the intended base). Enable the repository rule requiring branches to be up to date before merging to avoid overlapping version bumps across concurrent PRs.
+The PR-only CI workflow (`.github/workflows/ci.yml`) runs the required `build` check and validates the exact version and changelog against the current PR base. If the fallback bot does have to commit a correction, GitHub may require approval of the resulting workflow; approve it on the PR. Fork contributors must prepare the same files themselves using the local command (with `origin/master` pointing at the intended base). Enable the repository rule requiring branches to be up to date before merging to avoid overlapping version bumps across concurrent PRs.
 
-After a successful master build, a separate job publishes a GitHub release and tag using the version already merged. This does not change any repository files.
+After merging to master, the Pages workflow (`.github/workflows/pages.yml`) runs the same build, deploys the site, and publishes a GitHub release and tag using the version already merged. Neither deployment nor release runs on PRs. Both workflows use the shared build action (`.github/actions/build-site/action.yml`). Release publishing does not change any repository files.
 
 ## GitHub Pages deployment
 

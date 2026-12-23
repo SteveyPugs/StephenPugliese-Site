@@ -1,0 +1,25 @@
+name: Validate pull request
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/build-site
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_DATE: ${{ github.event.pull_request.created_at }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://steveypugs.github.io' }}
+          SITE_BASE: ${{ vars.SITE_BASE || '/StephenPugliese-Site/' }}
