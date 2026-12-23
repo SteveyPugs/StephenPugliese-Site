@@ -2,6 +2,8 @@
 
 Static Astro + TypeScript portfolio. Tailwind CSS 4 and custom accessible styling. No backend or paid hosting needed.
 
+**Live site:** [www.stephenpugliese.com](https://www.stephenpugliese.com) · [GitHub releases](https://github.com/SteveyPugs/StephenPugliese-Site/releases)
+
 ## Local development
 
 Use Node 24 and npm.
@@ -23,7 +25,7 @@ JSON files use two-space indentation and a final newline. Run `npm run format:js
 
 Run `npm run format` before committing to format Astro templates, HTML, CSS, TypeScript, scripts, and workflow files. CI checks formatting with Prettier. Compiled HTML is optimized by Astro and is not stored in Git.
 
-Edit career and projects in `src/content.ts`. Pages live in `src/pages/`. The current monogram is deliberate until a current headshot is supplied. Add verified LinkedIn and preferred public contact details to the contact page before public launch.
+Edit career and projects in `src/content.ts`. Pages live in `src/pages/`. The current monogram is deliberate until a current headshot is supplied. Keep public contact information and social links current.
 
 ## Release process
 
@@ -41,10 +43,13 @@ After a successful master build, a separate job publishes a GitHub release and t
 
 ## GitHub Pages deployment
 
-1. Review and merge the replacement branch only when ready.
-2. In repository Settings → Pages, select GitHub Actions as the source. Run the Pages workflow on master. Default build serves the repository path at https://steveypugs.github.io/StephenPugliese-Site/.
-3. Test every page on the default address first.
-4. Verify ownership of the custom domain in GitHub and configure the custom domain in repository Pages settings. In Settings → Secrets and variables → Actions → Variables, set SITE_URL to https://www.stephenpugliese.com and SITE_BASE to /. Re-run the workflow.
-5. Only when ready, update the DNS at the confirmed registrar using GitHub's current custom-domain instructions; preserve unrelated DNS records such as email. Enable HTTPS once available.
+The portfolio is live on GitHub Pages at https://www.stephenpugliese.com. The apex domain, https://stephenpugliese.com, redirects to the canonical www address. HTTPS is enforced.
 
-No DNS changes have been made. Domain registration remains separate.
+- **Deployment source:** GitHub Actions (the Pages workflow deploys after a successful build on `master`).
+- **Custom domain:** `www.stephenpugliese.com` in repository Settings → Pages.
+- **Actions variables:** `SITE_URL=https://www.stephenpugliese.com` and `SITE_BASE=/`.
+- **DNS:** `www` CNAME points to `steveypugs.github.io`; the apex A records point to GitHub Pages at `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`.
+
+Domain registration and unrelated DNS records remain separate from hosting. See the [GitHub Pages custom-domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) if the domain configuration changes.
+
+The footer displays the version from `package.json` at build time and links to the corresponding GitHub release.
