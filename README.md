@@ -27,6 +27,12 @@ Run `npm run format` before committing to format Astro templates, HTML, CSS, Typ
 
 Edit career and projects in `src/content.ts`. Pages live in `src/pages/`. The current monogram is deliberate until a current headshot is supplied. Keep public contact information and social links current.
 
+## Writing Insights
+
+Create a Markdown file in `src/insights/` using an existing draft as a template. The filename becomes the URL slug. Frontmatter defines title, description, publication date, category, tags and draft status. Articles default to draft; set `draft: false` only when ready to publish. The article list, reading times, category filters, and RSS feed update automatically.
+
+`npm run dev` shows drafts for editorial review. Run `npm run build -- --mode preview` for a static preview with clearly marked drafts, or a normal `npm run build` for production without drafts. Drafts never enter RSS. Do not deploy a preview build.
+
 ## Release process
 
 Use a conventional pull request title, then squash and merge using that title as the squash commit subject:

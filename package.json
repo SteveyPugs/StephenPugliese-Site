@@ -1,6 +1,6 @@
 {
   "name": "stephen-pugliese-site",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,8 +10,8 @@
     "check": "astro check",
     "format:json": "node scripts/format-json.mjs",
     "check:json": "node scripts/format-json.mjs --check",
-    "format": "prettier --write \"src/**/*.{astro,html,css,ts}\" \"scripts/**/*.{mjs,cjs}\" astro.config.mjs \".github/workflows/*.yml\" \".github/actions/**/*.yml\" && npm run format:json",
-    "check:format": "prettier --check \"src/**/*.{astro,html,css,ts}\" \"scripts/**/*.{mjs,cjs}\" astro.config.mjs \".github/workflows/*.yml\" \".github/actions/**/*.yml\"",
+    "format": "prettier --write \"src/**/*.{astro,html,css,ts,md}\" \"scripts/**/*.{mjs,cjs}\" astro.config.mjs \".github/workflows/*.yml\" \".github/actions/**/*.yml\" && npm run format:json",
+    "check:format": "prettier --check \"src/**/*.{astro,html,css,ts,md}\" \"scripts/**/*.{mjs,cjs}\" astro.config.mjs \".github/workflows/*.yml\" \".github/actions/**/*.yml\"",
     "check:version": "node scripts/check-version.mjs",
     "test:versioning": "node --test scripts/versioning.test.mjs",
     "prepare:version": "node scripts/prepare-version.mjs"
