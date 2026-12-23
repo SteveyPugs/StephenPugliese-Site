@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ExperienceCard from '../components/ExperienceCard.astro';
 import { experience } from '../content';
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <Layout title="Experience | Stephen Pugliese">
@@ -16,6 +17,12 @@ import { experience } from '../content';
       From software engineering to people management and AI platform strategy, my career has been
       about bringing technology and people together.
     </p>
+    <div class="resume-download">
+      <a class="primary" href={root + 'Stephen-Pugliese-Resume.pdf'} download>
+        Download Résumé (PDF) <span aria-hidden="true">↓</span>
+      </a>
+      <p>March 2026 edition. See recent roles below for my current experience.</p>
+    </div>
   </section>
   <section class="wrap section">
     <h2>Recent roles</h2>
@@ -46,3 +53,13 @@ import { experience } from '../content';
     </ul>
   </section>
 </Layout>
+
+<style>
+  .resume-download {
+    margin-top: 24px;
+  }
+  .resume-download p {
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+</style>
