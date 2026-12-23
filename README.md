@@ -24,7 +24,17 @@ Edit career and projects in `src/content.ts`. Pages live in `src/pages/`. The cu
 
 ## Release process
 
-Each pull request must advance the version using semantic versioning: `npm version patch --no-git-tag-version` for fixes, `npm version minor --no-git-tag-version` for features, or `npm version major --no-git-tag-version` for breaking changes. This updates both package JSON files. Add a dated heading and notes at the top of CHANGELOG.md for that version. CI checks the version against the target branch and verifies that the lockfile and changelog agree.
+Use a conventional pull request title, then squash and merge using that title as the squash commit subject:
+
+- `fix: ...` — patch version for a bug fix, content update, or routine improvement.
+- `feat: ...` — minor version for a new feature or page.
+- `feat!: ...` — major version for a breaking change.
+
+Do not manually change package versions or release notes on feature branches. After a feature PR is merged, Release Please opens or updates a release PR with the next version, updated package and lockfile versions, a manifest update, and generated changelog notes. Review and squash-merge the release PR after its build check passes. Release Please then publishes a GitHub release and version tag. The GitHub Pages deployment continues on every push to master.
+
+One-time repository setup: Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests. The release workflow uses the built-in GitHub token. GitHub may require you to approve CI workflows on the automatically created release PR; select Approve workflows to run when prompted. No long-lived token is required.
+
+The CI build checks that the versions in package.json, package-lock.json, the release manifest, and the most recent changelog entry agree. Normal PRs retain the current version, and automated release PRs must increase it.
 
 ## GitHub Pages deployment
 
