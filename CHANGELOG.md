@@ -2,6 +2,12 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.4.2] - 2026-12-23
+
+### Fixed
+
+- designate repository code owner
+
 ## [1.4.1] - 2026-12-23
 
 ### Fixed
