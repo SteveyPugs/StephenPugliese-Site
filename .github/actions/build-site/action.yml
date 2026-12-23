@@ -1,0 +1,23 @@
+name: Build site
+description: Install dependencies, validate the release and build the Astro site.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+        cache: npm
+    - run: npm ci
+      shell: bash
+    - run: npm run check:json
+      shell: bash
+    - run: npm run check:format
+      shell: bash
+    - run: npm run test:versioning
+      shell: bash
+    - run: npm run check:version
+      shell: bash
+    - run: npm run check
+      shell: bash
+    - run: npm run build
+      shell: bash

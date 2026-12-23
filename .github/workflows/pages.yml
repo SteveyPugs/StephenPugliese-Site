@@ -2,9 +2,6 @@ name: Build and deploy Astro to GitHub Pages
 on:
   push:
     branches: [master]
-  pull_request:
-    branches: [master]
-    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,30 +15,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run check:json
-      - run: npm run check:format
-      - run: npm run test:versioning
-      - run: npm run check:version
-        env:
-          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
-          PR_DATE: ${{ github.event.pull_request.created_at }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-      - run: npm run check
-      - run: npm run build
+          persist-credentials: false
+      - uses: ./.github/actions/build-site
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://steveypugs.github.io' }}
           SITE_BASE: ${{ vars.SITE_BASE || '/StephenPugliese-Site/' }}
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master'
     needs: build
     permissions:
       pages: write
@@ -55,7 +38,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
   release:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
     permissions:
