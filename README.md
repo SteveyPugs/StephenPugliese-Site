@@ -35,9 +35,19 @@ Use a conventional pull request title, then squash and merge using that title as
 - `feat: ...` — minor version for a new feature or page.
 - `feat!: ...` — major version for a breaking change.
 
-For same-repository PRs, the Prepare PR version workflow automatically calculates the next version from master and commits the updated package.json, package-lock.json, and changelog directly to the PR branch. It uses the PR title and creation date, and does not execute code from the PR with write permissions. Repeated runs produce the same version until the base or title changes. Review the generated files before squash-merging; no separate release PR is necessary.
+Before opening a PR, fetch the latest `master` and prepare its release using the exact planned PR title:
 
-The required build validates the exact version and changelog against the current PR base. If GitHub asks you to approve workflows triggered by the bot commit, approve the run on the PR. Fork contributors must prepare the same files themselves. Enable the repository rule requiring branches to be up to date before merging to avoid overlapping version bumps across concurrent PRs.
+```sh
+git fetch origin master
+npm run prepare:version -- "fix: describe the change"
+git add package.json package-lock.json CHANGELOG.md
+```
+
+Commit the prepared files with your changes, push the branch, and open the PR with the same title on the same UTC date. The command computes the next version from `origin/master`, updates all three release files, and is safe to repeat. For an existing PR, pass its UTC creation date as an optional second argument (e.g. `2026-12-23`). Re-run if the base or title changes; review the diff before committing.
+
+For same-repository PRs, the Prepare PR version workflow remains an automatic fallback: it calculates the expected release from the PR base, title and creation date, and commits only if the files differ. It does not execute PR code with write permissions. When the files are prepared before the PR opens, the bot has nothing to commit, so the initial build can validate them without a second approval.
+
+The required build validates the exact version and changelog against the current PR base. If the fallback bot does have to commit a correction, GitHub may require approval of the resulting workflow; approve it on the PR. Fork contributors must prepare the same files themselves using the local command (with `origin/master` pointing at the intended base). Enable the repository rule requiring branches to be up to date before merging to avoid overlapping version bumps across concurrent PRs.
 
 After a successful master build, a separate job publishes a GitHub release and tag using the version already merged. This does not change any repository files.
 
