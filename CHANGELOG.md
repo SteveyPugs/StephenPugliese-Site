@@ -2,6 +2,12 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.3.0] - 2026-12-23
+
+### Added
+
+- add downloadable résumé to experience page
+
 ## [1.2.2] - 2026-12-23
 
 ### Fixed
