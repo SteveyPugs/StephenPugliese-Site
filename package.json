@@ -1,6 +1,6 @@
 {
   "name": "stephen-pugliese-site",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,8 @@
     "format:json": "node scripts/format-json.mjs",
     "check:json": "node scripts/format-json.mjs --check",
     "format": "prettier --write \"src/**/*.{astro,html,css,ts}\" \"scripts/**/*.mjs\" astro.config.mjs \".github/workflows/*.yml\" && npm run format:json",
-    "check:format": "prettier --check \"src/**/*.{astro,html,css,ts}\" \"scripts/**/*.mjs\" astro.config.mjs \".github/workflows/*.yml\""
+    "check:format": "prettier --check \"src/**/*.{astro,html,css,ts}\" \"scripts/**/*.mjs\" astro.config.mjs \".github/workflows/*.yml\"",
+    "check:version": "node scripts/check-version.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.0.0",
