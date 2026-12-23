@@ -8,12 +8,23 @@ Use Node 24 and npm.
 ```sh
 npm ci
 npm run dev
+npm run check:json
+npm run check:format
+npm run check:version
 npm run check
 npm run build
 npm run preview
 ```
 
+JSON files use two-space indentation and a final newline. Run `npm run format:json` before committing. CI runs `npm run check:json` to enforce this.
+
+Run `npm run format` before committing to format Astro templates, HTML, CSS, TypeScript, scripts, and workflow files. CI checks formatting with Prettier. Compiled HTML is optimized by Astro and is not stored in Git.
+
 Edit career and projects in `src/content.ts`. Pages live in `src/pages/`. The current monogram is deliberate until a current headshot is supplied. Add verified LinkedIn and preferred public contact details to the contact page before public launch.
+
+## Release process
+
+Each pull request must advance the version using semantic versioning: `npm version patch --no-git-tag-version` for fixes, `npm version minor --no-git-tag-version` for features, or `npm version major --no-git-tag-version` for breaking changes. This updates both package JSON files. Add a dated heading and notes at the top of CHANGELOG.md for that version. CI checks the version against the target branch and verifies that the lockfile and changelog agree.
 
 ## GitHub Pages deployment
 
