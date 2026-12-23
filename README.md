@@ -30,11 +30,11 @@ Use a conventional pull request title, then squash and merge using that title as
 - `feat: ...` — minor version for a new feature or page.
 - `feat!: ...` — major version for a breaking change.
 
-Do not manually change package versions or release notes on feature branches. After a feature PR is merged, Release Please opens or updates a release PR with the next version, updated package and lockfile versions, a manifest update, and generated changelog notes. Review and squash-merge the release PR after its build check passes. Release Please then publishes a GitHub release and version tag. The GitHub Pages deployment continues on every push to master.
+For same-repository PRs, the Prepare PR version workflow automatically calculates the next version from master and commits the updated package.json, package-lock.json, and changelog directly to the PR branch. It uses the PR title and creation date, and does not execute code from the PR with write permissions. Repeated runs produce the same version until the base or title changes. Review the generated files before squash-merging; no separate release PR is necessary.
 
-One-time repository setup: Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests. The release workflow uses the built-in GitHub token. GitHub may require you to approve CI workflows on the automatically created release PR; select Approve workflows to run when prompted. No long-lived token is required.
+The required build validates the exact version and changelog against the current PR base. If GitHub asks you to approve workflows triggered by the bot commit, approve the run on the PR. Fork contributors must prepare the same files themselves. Enable the repository rule requiring branches to be up to date before merging to avoid overlapping version bumps across concurrent PRs.
 
-The CI build checks that the versions in package.json, package-lock.json, the release manifest, and the most recent changelog entry agree. Normal PRs retain the current version, and automated release PRs must increase it.
+After a successful master build, a separate job publishes a GitHub release and tag using the version already merged. This does not change any repository files.
 
 ## GitHub Pages deployment
 

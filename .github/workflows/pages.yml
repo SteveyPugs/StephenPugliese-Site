@@ -8,8 +8,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
@@ -27,10 +25,11 @@ jobs:
       - run: npm ci
       - run: npm run check:json
       - run: npm run check:format
+      - run: npm run test:versioning
       - run: npm run check:version
         env:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
-          PR_HEAD: ${{ github.head_ref }}
+          PR_DATE: ${{ github.event.pull_request.created_at }}
           PR_TITLE: ${{ github.event.pull_request.title }}
       - run: npm run check
       - run: npm run build
@@ -44,6 +43,9 @@ jobs:
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -52,3 +54,34 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+            const tag = 'v' + version;
+            try {
+              await github.rest.repos.getReleaseByTag({ ...context.repo, tag });
+              core.info('Release already exists: ' + tag);
+              return;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            const notes = fs.readFileSync('CHANGELOG.md', 'utf8').split(/\n## \[/)[1].split('\n').slice(1).join('\n').trim();
+            await github.rest.repos.createRelease({
+              ...context.repo,
+              tag_name: tag,
+              target_commitish: context.sha,
+              name: tag,
+              body: notes,
+            });
