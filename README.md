@@ -10,11 +10,14 @@ npm ci
 npm run dev
 npm run check:json
 npm run check:format
+npm run test:versioning
 npm run check:version
 npm run check
 npm run build
 npm run preview
 ```
+
+Run `npm run test:versioning` to test the patch, minor, and major release calculations locally without changing package versions.
 
 JSON files use two-space indentation and a final newline. Run `npm run format:json` before committing. CI runs `npm run check:json` to enforce this.
 
