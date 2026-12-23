@@ -1,0 +1,5 @@
+---
+import type { projects } from '../content';
+const { item } = Astro.props as { item: (typeof projects)[number] };
+---
+<article class="project-card"><span class="kicker">{item.category}</span><h3>{item.title}</h3><p class="description">{item.description}</p><ul class="tags">{item.tags.map(tag=><li>{tag}</li>)}</ul>{item.href && <a class="text-link" href={item.href}>View repository <span aria-hidden="true">↗</span></a>}</article>

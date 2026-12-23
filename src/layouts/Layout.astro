@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { links } from '../content';
+const { title = 'Stephen Pugliese | Engineering Leader', description = 'Engineering leader working at the intersection of people, technology, and AI.' } = Astro.props;
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const current = Astro.url.pathname;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f8fafc" />
+  <link rel="icon" href={root+'favicon.svg'} type="image/svg+xml" />
+  <title>{title}</title>
+  <script is:inline>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href={root} aria-label="Stephen Pugliese home"><span class="mark">SP<span>.</span></span><span>Stephen Pugliese</span></a>
+      <button id="menu-button" class="menu-button" aria-expanded="false" aria-controls="nav-links">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="nav-links" aria-label="Main navigation">
+        {links.map(link => <a href={root+link.href} aria-current={current.replace(/\/$/,'')=== (root+link.href).replace(/\/$/,'') ? 'page' : undefined}>{link.label}</a>)}
+      </nav>
+      <button id="theme-button" class="theme-button" aria-label="Switch color theme" title="Switch color theme"><span aria-hidden="true">◐</span></button>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href={root}><span class="mark mini">SP<span>.</span></span><span>Stephen Pugliese</span></a><p>Engineering, people, and the work in between.</p></div><a href="https://github.com/SteveyPugs">GitHub ↗</a><small>© {new Date().getFullYear()} Stephen Pugliese</small></div></footer>
+  <script>
+    const theme = document.getElementById('theme-button');
+    theme?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    });
+    const menu = document.getElementById('menu-button');
+    const nav = document.getElementById('nav-links');
+    menu?.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', String(!open));
+      nav?.classList.toggle('open', !open);
+    });
+  </script>
+</body>
+</html>

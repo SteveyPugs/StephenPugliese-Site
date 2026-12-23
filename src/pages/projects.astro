@@ -1,0 +1,6 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../content';
+---
+<Layout title="Projects | Stephen Pugliese"><section class="wrap page-heading"><p class="kicker">Projects</p><h1>Learn by building<span class="accent">.</span></h1><p class="lead">A collection of personal projects, technical experiments, and things I'm learning along the way.</p></section><section class="wrap section"><div class="two-grid">{projects.map(item=><ProjectCard item={item}/>)}</div><a class="text-link standalone" href="https://github.com/SteveyPugs">More on GitHub ↗</a></section></Layout>
