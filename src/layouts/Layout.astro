@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { links } from '../content';
+import { version } from '../../package.json';
 const {
   title = 'Stephen Pugliese | Engineering Leader',
   description = 'Engineering leader working at the intersection of people, technology, and AI.',
@@ -88,7 +89,12 @@ const current = Astro.url.pathname;
           <a href="https://www.linkedin.com/in/steveypugs">LinkedIn ↗</a>
           <a href="https://github.com/SteveyPugs">GitHub ↗</a>
         </div>
-        <small>© {new Date().getFullYear()} Stephen Pugliese</small>
+        <small>
+          © {new Date().getFullYear()} Stephen Pugliese ·
+          <a href={`https://github.com/SteveyPugs/StephenPugliese-Site/releases/tag/v${version}`}>
+            v{version}
+          </a>
+        </small>
       </div>
     </footer>
     <script>
