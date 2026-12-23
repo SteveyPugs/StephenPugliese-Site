@@ -2,6 +2,13 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.2.0](https://github.com/SteveyPugs/StephenPugliese-Site/compare/v1.1.0...v1.2.0) (2026-12-23)
+
+
+### Features
+
+* automate versioning and releases with Release Please ([#6](https://github.com/SteveyPugs/StephenPugliese-Site/issues/6)) ([420b2cb](https://github.com/SteveyPugs/StephenPugliese-Site/commit/420b2cb7d0fbbd9b2b0ea4fabde5994849da8a46))
+
 ## [1.1.0] - 2026-12-23
 
 ### Added
