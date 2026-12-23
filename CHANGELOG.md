@@ -2,6 +2,12 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.2.2] - 2026-12-23
+
+### Fixed
+
+- document live domain and display site version
+
 ## [1.2.1] - 2026-12-23
 
 ### Fixed
