@@ -1,0 +1,93 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import {
+  displayDate,
+  getInsights,
+  readingTime,
+  relatedInsights,
+  previewDrafts,
+  type Insight,
+} from '../../lib/insights';
+export async function getStaticPaths() {
+  return (await getInsights()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: Insight };
+const { Content } = await render(post);
+const related = await relatedInsights(post);
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Layout
+  title={post.data.title + ' | Stephen Pugliese'}
+  description={post.data.description}
+  article
+  publishedDate={post.data.publishedAt.toISOString()}
+  noindex={previewDrafts || post.data.draft}
+>
+  <article class="wrap insight-article">
+    <a href={root + 'insights/'} class="text-link">
+      ← All insights
+    </a>
+    {post.data.draft && <p class="draft-notice">Draft preview · Not published</p>}
+    <header class="article-heading">
+      <p class="kicker">{post.data.category}</p>
+      <h1>
+        {post.data.title}
+        <span class="accent">.</span>
+      </h1>
+      <p class="lead">{post.data.description}</p>
+      <div class="insight-meta">
+        <span>Stephen Pugliese</span>
+        <span>·</span>
+        {post.data.draft ? (
+          <span>Publication date pending</span>
+        ) : (
+          <time datetime={post.data.publishedAt.toISOString()}>
+            {displayDate(post.data.publishedAt)}
+          </time>
+        )}
+        <span>·</span>
+        <span>{readingTime(post)} min read</span>
+      </div>
+      <ul class="tags">
+        {post.data.tags.map((tag) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
+    </header>
+    <div class="article-prose">
+      <Content />
+    </div>
+    {previewDrafts && (
+      <section class="editorial-caption">
+        <p class="kicker">Editorial review</p>
+        <h2>LinkedIn caption</h2>
+        <p>{post.data.linkedinCaption ?? 'Caption not yet drafted.'}</p>
+        <small>Review only. No social post will be sent by this preview.</small>
+      </section>
+    )}
+    {related.length > 0 && (
+      <section class="related-insights">
+        <h2>More insights</h2>
+        <div class="related-grid">
+          {related.map((item) => (
+            <a class="related-card" href={root + 'insights/' + item.id + '/'}>
+              <span class="kicker">
+                {item.data.category}
+                {item.data.draft ? ' · Draft' : ''}
+              </span>
+              <h3>{item.data.title}</h3>
+              <span class="insight-meta">{readingTime(item)} min read</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+    <div class="article-footer">
+      <a class="text-link" href={root + 'insights/'}>
+        ← Back to all insights
+      </a>
+    </div>
+  </article>
+</Layout>
