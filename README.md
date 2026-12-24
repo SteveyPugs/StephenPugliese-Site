@@ -29,9 +29,9 @@ Edit career and projects in `src/content.ts`. Pages live in `src/pages/`. The cu
 
 ## Writing Insights
 
-Create a Markdown file in `src/insights/` using an existing draft as a template. The filename becomes the URL slug. Frontmatter defines title, description, publication date, category, tags and draft status. Articles default to draft; set `draft: false` only when ready to publish. The article list, reading times, category filters, and RSS feed update automatically.
+Create a Markdown file in `src/insights/` using an existing draft as a template. The filename becomes the URL slug. Frontmatter defines title, description, publication date, category, tags and draft status. Articles default to draft; set `draft: false` only when ready to publish. The article list, reading times, category filters, six-per-page pagination, search, related articles, and RSS feed update automatically. Optionally include a `linkedinCaption` for editorial review. It is never rendered on production pages, and no social publishing integration is enabled.
 
-`npm run dev` shows drafts for editorial review. Run `npm run build -- --mode preview` for a static preview with clearly marked drafts, or a normal `npm run build` for production without drafts. Drafts never enter RSS. Do not deploy a preview build.
+`npm run dev` shows drafts for editorial review. Run `npm run build -- --mode preview` for a static preview with clearly marked drafts, or a normal `npm run build` for production without drafts. Drafts never enter RSS. Do not deploy a preview build. Run `npm run preview:insights` to generate `.insights-preview/Insights-review.html`: a standalone editorial review file with the rendered article pages and draft LinkedIn captions, isolated from the production `dist/` output. Open it in a browser. Drafts in the public GitHub repository remain publicly readable as source; use an uncommitted local draft for confidential writing.
 
 ## Release process
 

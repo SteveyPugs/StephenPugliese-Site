@@ -23,13 +23,20 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   </section>
   <section class="wrap section insights-section">
     {previewDrafts && (
-      <p class="draft-notice">
-        Preview only · Sample articles are drafts for review, not published posts.
-      </p>
+      <p class="draft-notice">Editorial preview · Draft articles are not published.</p>
     )}
     {posts.length ? (
       <>
-        <div class="insights-toolbar">
+        <div class="insights-toolbar" id="insight-controls" hidden>
+          <label class="insight-search">
+            Search articles
+            <input
+              type="search"
+              id="insight-search"
+              placeholder="Title, topic or tag"
+              autocomplete="off"
+            />
+          </label>
           <div class="insights-filters" aria-label="Filter by category">
             <button type="button" data-category="all" aria-pressed="true">
               All articles
@@ -49,6 +56,12 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
             <article
               class:list={['insight-card', { 'insight-featured': i === 0 }]}
               data-post-category={post.data.category}
+              data-search={[
+                post.data.title,
+                post.data.description,
+                post.data.category,
+                ...post.data.tags,
+              ].join(' ')}
             >
               <p class="kicker">{post.data.category}</p>
               <h2>
@@ -74,9 +87,21 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
             </article>
           ))}
         </div>
-        <p class="sr-only" id="insight-count" aria-live="polite">
+        <p class="insight-count" id="insight-count" aria-live="polite">
           {posts.length} articles
         </p>
+        <p id="insight-empty" hidden>
+          No matching articles. Try another search or category.
+        </p>
+        <nav id="insight-pagination" class="insight-pagination" aria-label="Article pages" hidden>
+          <button type="button" id="insight-prev">
+            ← Previous
+          </button>
+          <span id="insight-page"></span>
+          <button type="button" id="insight-next">
+            Next →
+          </button>
+        </nav>
       </>
     ) : (
       <div class="insight-card">
@@ -93,20 +118,59 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   </section>
 </Layout>
 <script>
-  const filters = document.querySelectorAll<HTMLButtonElement>('[data-category]');
-  const posts = document.querySelectorAll<HTMLElement>('[data-post-category]');
+  import { filterPage } from '../../lib/insight-filter';
+  const controls = document.querySelector<HTMLElement>('#insight-controls');
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-category]')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-post-category]')].map(
+    (element) => ({
+      element,
+      category: element.dataset.postCategory ?? '',
+      search: element.dataset.search ?? '',
+    }),
+  );
+  const search = document.querySelector<HTMLInputElement>('#insight-search');
   const count = document.querySelector('#insight-count');
-  filters.forEach((button) => {
+  const empty = document.querySelector<HTMLElement>('#insight-empty');
+  const pager = document.querySelector<HTMLElement>('#insight-pagination');
+  const prev = document.querySelector<HTMLButtonElement>('#insight-prev');
+  const next = document.querySelector<HTMLButtonElement>('#insight-next');
+  const pageLabel = document.querySelector('#insight-page');
+  let category = 'all';
+  let page = 1;
+  function update() {
+    const result = filterPage(items, category, search?.value ?? '', page);
+    page = result.page;
+    const visible = new Set(result.visible);
+    for (const item of items) item.element.hidden = !visible.has(item);
+    if (count)
+      count.textContent =
+        result.matches.length + (result.matches.length === 1 ? ' article' : ' articles');
+    if (empty) empty.hidden = result.matches.length !== 0;
+    if (pager) pager.hidden = result.totalPages <= 1;
+    if (pageLabel) pageLabel.textContent = 'Page ' + page + ' of ' + result.totalPages;
+    if (prev) prev.disabled = page === 1;
+    if (next) next.disabled = page === result.totalPages;
+  }
+  for (const button of filters) {
     button.addEventListener('click', () => {
-      filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
-      let visible = 0;
-      posts.forEach((post) => {
-        post.hidden =
-          button.dataset.category !== 'all' &&
-          post.dataset.postCategory !== button.dataset.category;
-        if (!post.hidden) visible++;
-      });
-      if (count) count.textContent = visible + (visible === 1 ? ' article' : ' articles');
+      for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+      category = button.dataset.category ?? 'all';
+      page = 1;
+      update();
     });
+  }
+  search?.addEventListener('input', () => {
+    page = 1;
+    update();
   });
+  prev?.addEventListener('click', () => {
+    page--;
+    update();
+  });
+  next?.addEventListener('click', () => {
+    page++;
+    update();
+  });
+  if (controls) controls.hidden = false;
+  update();
 </script>

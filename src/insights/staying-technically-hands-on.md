@@ -5,6 +5,10 @@ publishedAt: 2026-12-23
 category: Engineering leadership
 tags: [People leadership, Technical strategy]
 draft: true
+linkedinCaption: >-
+  Engineering management doesn't mean leaving your technical curiosity behind.
+  Staying close to the work can help you ask better questions and support better decisions
+  without becoming the bottleneck. A few thoughts on finding that balance.
 ---
 
 Engineering management changes your responsibilities, but it doesn't mean the technical side of your career has to stop. Staying curious about the systems your team builds can help you ask better questions, spot risks, and create space for others to make good decisions.

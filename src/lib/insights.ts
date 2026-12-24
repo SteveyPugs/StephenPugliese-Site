@@ -16,3 +16,17 @@ export function readingTime(entry: Insight) {
 export function displayDate(date: Date) {
   return new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
 }
+
+export async function relatedInsights(entry: Insight) {
+  return (await getInsights())
+    .filter((candidate) => candidate.id !== entry.id)
+    .map((candidate) => ({
+      candidate,
+      score:
+        Number(candidate.data.category === entry.data.category) * 2 +
+        candidate.data.tags.filter((tag) => entry.data.tags.includes(tag)).length,
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ candidate }) => candidate);
+}

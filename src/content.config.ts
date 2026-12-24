@@ -11,6 +11,7 @@ const insights = defineCollection({
     category: z.enum(['Engineering leadership', 'AI & platforms', 'Software engineering']),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(true),
+    linkedinCaption: z.string().trim().min(1).optional(),
   }),
 });
 
