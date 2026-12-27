@@ -29,9 +29,23 @@ Edit career and projects in `src/content.ts`. Pages live in `src/pages/`. The cu
 
 ## Writing Insights
 
-Create a Markdown file in `src/insights/` using an existing draft as a template. The filename becomes the URL slug. Frontmatter defines title, description, publication date, category, tags and draft status. Articles default to draft; set `draft: false` only when ready to publish. The article list, reading times, category filters, six-per-page pagination, search, related articles, and RSS feed update automatically. Optionally include a `linkedinCaption` for editorial review. It is never rendered on production pages, and no social publishing integration is enabled.
+Create a Markdown file in `src/insights/` using an existing draft as a template. The filename becomes the URL slug. Frontmatter defines title, description, publication date, category, tags and draft status. Articles default to draft; set `draft: false` only when ready to publish. The article list, reading times, category filters, six-per-page pagination, search, related articles, and RSS feed update automatically. Optionally include a `linkedinCaption` for editorial review. It is never rendered on production pages, and is used for LinkedIn sharing only when explicitly requested.
 
 `npm run dev` shows drafts for editorial review. Run `npm run build -- --mode preview` for a static preview with clearly marked drafts, or a normal `npm run build` for production without drafts. Drafts never enter RSS. Do not deploy a preview build. Run `npm run preview:insights` to generate `.insights-preview/Insights-review.html`: a standalone editorial review file with the rendered article pages and draft LinkedIn captions, isolated from the production `dist/` output. Open it in a browser. Drafts in the public GitHub repository remain publicly readable as source; use an uncommitted local draft for confidential writing.
+
+## LinkedIn publishing (optional)
+
+The integration defaults to off. For each article, add `linkedinPublish: true` and a reviewed `linkedinCaption` in frontmatter, then set `draft: false` and merge the PR. An article without opt-in is never shared. After a successful master Pages deployment, the publisher checks the live HTTPS URL for the exact article revision before sharing a public link to Stephen’s personal LinkedIn profile. Preview builds, draft articles, PRs, and failed deployments cannot trigger sharing. Editing a previously shared slug does not repost it.
+
+One-time setup (repository Settings → Secrets and variables → Actions):
+
+1. Create a LinkedIn developer app and request the **Share on LinkedIn** product. Follow the [official guide](https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin) to authorize the personal profile with the `w_member_social` OAuth scope and retrieve its person URN (for example, using the OpenID Connect userinfo subject with the corresponding product/scopes).
+2. Add repository secrets `LINKEDIN_ACCESS_TOKEN` and `LINKEDIN_PERSON_URN` (format `urn:li:person:...`). Never commit tokens or paste them into a PR. LinkedIn access tokens generally expire after 60 days; renew the token when necessary.
+3. Set the repository variable `LINKEDIN_PUBLISH_ENABLED` to `true` only when ready. This enables all eligible opted-in articles that have not already been shared. Remove the variable or set it to `false` to pause sharing.
+
+A separate `linkedin-publications` branch stores the publication ledger at `.github/linkedin-publications.json`. It does not deploy the site. The publisher reserves each slug before making a single LinkedIn request and records its result. If a job fails between reservation and confirmation, the entry stays pending and cannot be retried automatically. Check LinkedIn and the job log manually; if the post exists, mark the entry posted, otherwise remove that reservation only after confirming no post was created. Never delete the ledger branch or rename a published article slug without preserving its publication record. The ledger contains no credentials or captions. A social failure does not undo a successful website deployment.
+
+Run `npm run test:linkedin` for mock-based tests. The separate `npm run build:linkedin` writes a private manifest to `.linkedin-build/`; it is never uploaded to Pages. Do not deploy that build.
 
 ## Release process
 

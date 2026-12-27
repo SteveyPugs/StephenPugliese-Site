@@ -30,3 +30,21 @@ export async function relatedInsights(entry: Insight) {
     .slice(0, 3)
     .map(({ candidate }) => candidate);
 }
+
+export async function insightRevision(post: Insight) {
+  const content = new TextEncoder().encode(
+    JSON.stringify([
+      post.id,
+      post.body,
+      post.data.title,
+      post.data.description,
+      post.data.publishedAt,
+      post.data.category,
+      post.data.tags,
+      post.data.linkedinCaption,
+      post.data.linkedinPublish,
+    ]),
+  );
+  const digest = await crypto.subtle.digest('SHA-256', content);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}

@@ -4,3 +4,4 @@ dist/
 .env
 .DS_Store
 .insights-preview/
+.linkedin-build/

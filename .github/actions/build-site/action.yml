@@ -17,6 +17,8 @@ runs:
       shell: bash
     - run: npm run test:insights
       shell: bash
+    - run: npm run test:linkedin
+      shell: bash
     - run: npm run check:version
       shell: bash
     - run: npm run check

@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import {
   displayDate,
+  insightRevision,
   getInsights,
   readingTime,
   relatedInsights,
@@ -22,6 +23,7 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   title={post.data.title + ' | Stephen Pugliese'}
   description={post.data.description}
   article
+  insightRevision={await insightRevision(post)}
   publishedDate={post.data.publishedAt.toISOString()}
   noindex={previewDrafts || post.data.draft}
 >
@@ -64,7 +66,12 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <p class="kicker">Editorial review</p>
         <h2>LinkedIn caption</h2>
         <p>{post.data.linkedinCaption ?? 'Caption not yet drafted.'}</p>
-        <small>Review only. No social post will be sent by this preview.</small>
+        <small>
+          {post.data.linkedinPublish
+            ? 'LinkedIn sharing requested on publication.'
+            : 'LinkedIn sharing is off for this article.'}{' '}
+          Review only. No social post will be sent by this preview.
+        </small>
       </section>
     )}
     {related.length > 0 && (
