@@ -5,6 +5,7 @@ publishedAt: 2026-12-23
 category: Engineering leadership
 tags: [People leadership, Technical strategy]
 draft: true
+linkedinPublish: false
 linkedinCaption: >-
   Engineering management doesn't mean leaving your technical curiosity behind.
   Staying close to the work can help you ask better questions and support better decisions
