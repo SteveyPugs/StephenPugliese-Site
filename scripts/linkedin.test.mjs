@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createPayload, publishEligible, verifyPage } from './publish-linkedin.mjs';
+import {
+  createPayload,
+  createIssuePayload,
+  createShareIssue,
+  publishEligible,
+  verifyPage,
+} from './publish-linkedin.mjs';
 
 const article = {
   slug: 'test-article',
@@ -113,4 +119,77 @@ test('payload uses a personal profile, approved caption and canonical URL', () =
   assert.equal(content.shareCommentary.text, article.caption);
   assert.equal(content.media[0].originalUrl, article.url);
   assert.equal(payload.visibility['com.linkedin.ugc.MemberNetworkVisibility'], 'PUBLIC');
+});
+
+test('assisted delivery creates one task and prevents later automatic duplicate posting', async () => {
+  const deps = fixture();
+  await publishEligible([article], { ...deps, mode: 'assisted' });
+  const record = (await deps.ledger.read()).posts[article.slug];
+  assert.equal(record.status, 'notified');
+  assert.equal(record.mode, 'assisted');
+  assert.ok(record.notifiedAt);
+  assert.equal(record.postedAt, undefined);
+  await publishEligible([article], { ...deps, mode: 'assisted' });
+  await publishEligible([article], { ...deps, mode: 'automatic' });
+  assert.equal(deps.count(), 1);
+});
+
+test('automatic delivery also prevents a later duplicate manual task', async () => {
+  const deps = fixture();
+  await publishEligible([article], deps);
+  await publishEligible([article], { ...deps, mode: 'assisted' });
+  assert.equal(deps.count(), 1);
+});
+
+test('manual share issue contains a literal caption, verified URL, and owner assignment', async () => {
+  const entry = { ...article, caption: 'A caption with ``` and @example.' };
+  const payload = createIssuePayload(entry);
+  assert.deepEqual(payload.assignees, ['SteveyPugs']);
+  assert.ok(payload.body.includes('````\n' + entry.caption + '\n\n' + entry.url + '\n````'));
+  assert.ok(payload.body.includes('https://www.linkedin.com/feed/'));
+  assert.ok(payload.body.includes('No LinkedIn post has been sent automatically.'));
+  let requests = 0;
+  const id = await createShareIssue(
+    entry,
+    'SteveyPugs/StephenPugliese-Site',
+    'mock-token',
+    async (url, options) => {
+      requests++;
+      assert.equal(url, 'https://api.github.com/repos/SteveyPugs/StephenPugliese-Site/issues');
+      assert.equal(options.method, 'POST');
+      assert.deepEqual(JSON.parse(options.body), payload);
+      return Response.json({ number: 42, assignees: [{ login: 'SteveyPugs' }] }, { status: 201 });
+    },
+  );
+  assert.equal(id, 'issue:42');
+  assert.equal(requests, 1);
+});
+
+test('notification errors fail closed, including an unassigned issue', async () => {
+  for (const response of [
+    new Response('', { status: 403 }),
+    Response.json({ number: 42, assignees: [] }, { status: 201 }),
+  ]) {
+    const deps = fixture();
+    await assert.rejects(
+      publishEligible([article], {
+        ...deps,
+        mode: 'assisted',
+        share: (entry) =>
+          createShareIssue(
+            entry,
+            'SteveyPugs/StephenPugliese-Site',
+            'mock-token',
+            async () => response,
+          ),
+      }),
+      /notification failed|assignment failed/,
+    );
+    assert.equal((await deps.ledger.read()).posts[article.slug].status, 'pending');
+    await assert.rejects(
+      publishEligible([article], { ...deps, mode: 'assisted' }),
+      /manual review/,
+    );
+    assert.equal(deps.count(), 0);
+  }
 });
