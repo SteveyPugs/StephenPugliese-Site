@@ -2,7 +2,15 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const check = process.argv.includes('--check');
-const excluded = new Set(['.git', '.astro', 'node_modules', 'dist', 'coverage']);
+const excluded = new Set([
+  '.git',
+  '.astro',
+  'node_modules',
+  'dist',
+  'coverage',
+  '.linkedin-build',
+  '.insights-preview',
+]);
 let failed = false;
 
 async function visit(directory) {

@@ -27,6 +27,28 @@ Run `npm run format` before committing to format Astro templates, HTML, CSS, Typ
 
 Edit career and projects in `src/content.ts`. Pages live in `src/pages/`. The current monogram is deliberate until a current headshot is supplied. Keep public contact information and social links current.
 
+## Writing Insights
+
+Create a Markdown file in `src/insights/` using an existing draft as a template. The filename becomes the URL slug. Frontmatter defines title, description, publication date, category, tags and draft status. Articles default to draft; set `draft: false` only when ready to publish. The article list, reading times, category filters, six-per-page pagination, search, related articles, and RSS feed update automatically. Optionally include a `linkedinCaption` for editorial review. It is never rendered on production pages, and is used for LinkedIn sharing only when explicitly requested.
+
+`npm run dev` shows drafts for editorial review. Run `npm run build -- --mode preview` for a static preview with clearly marked drafts, or a normal `npm run build` for production without drafts. Drafts never enter RSS. Do not deploy a preview build. Run `npm run preview:insights` to generate `.insights-preview/Insights-review.html`: a standalone editorial review file with the rendered article pages and draft LinkedIn captions, isolated from the production `dist/` output. Open it in a browser. Drafts in the public GitHub repository remain publicly readable as source; use an uncommitted local draft for confidential writing.
+
+## LinkedIn sharing (assisted by default)
+
+For each article, add `linkedinPublish: true` and a reviewed `linkedinCaption` in frontmatter, then set `draft: false` and merge the PR. After a successful master Pages deployment, the workflow checks the live HTTPS URL for the exact article revision. It creates a GitHub issue assigned to Stephen (@SteveyPugs) with the ready-to-copy caption, article link, and link to LinkedIn. GitHub delivers assignment notifications according to your notification preferences. Open the issue, copy the caption and URL into a personal LinkedIn post, then close the issue after posting. No LinkedIn developer account, token, or company page is needed.
+
+The repository and its issues are public, so only opt in when the caption is ready to be public. Articles without explicit opt-in get no sharing task. Preview builds, draft articles, PRs, and failed deployments cannot trigger sharing. Editing an already handled slug does not create another issue or post. To pause assisted sharing, set the Actions repository variable `LINKEDIN_ASSISTED_ENABLED` to `false`.
+
+### Optional automatic sharing
+
+Automatic posting remains disabled unless explicitly enabled. If desired later, create a LinkedIn developer app and add the **Share on LinkedIn** product. Follow the [official guide](https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin) to authorize the personal profile using `w_member_social` and retrieve the person URN. Add repository secrets `LINKEDIN_ACCESS_TOKEN` and `LINKEDIN_PERSON_URN` (format `urn:li:person:...`). Never commit tokens or paste them into PRs. Renew expired tokens as needed.
+
+Set the repository variable `LINKEDIN_PUBLISH_ENABLED` to `true` only when ready to switch to direct posting. Remove it or set it to `false` to return to assisted mode. Set both variables to `false` to pause all sharing. Previously notified slugs are not automatically posted after switching modes, because Stephen may already have shared them manually.
+
+A separate `linkedin-publications` branch stores the delivery ledger at `.github/linkedin-publications.json`. It does not deploy the site. The workflow reserves each slug before creating a single issue or making a single LinkedIn request. Completed deliveries are recorded as `notified` (issue created, not a LinkedIn post) or `posted` (direct LinkedIn post). If interrupted, the reservation stays pending and cannot be retried automatically. Check the job log, GitHub Issues, and LinkedIn as appropriate; update the record to reflect the confirmed outcome, or remove the reservation only after confirming no delivery occurred. Never delete the ledger branch or rename a published article slug without preserving its publication record. The ledger contains no credentials or captions. A sharing failure does not undo a successful website deployment.
+
+Run `npm run test:linkedin` for mock-based tests. The separate `npm run build:linkedin` writes a private manifest to `.linkedin-build/`; it is never uploaded to Pages. Do not deploy that build.
+
 ## Release process
 
 Use a conventional pull request title, then squash and merge using that title as the squash commit subject:
