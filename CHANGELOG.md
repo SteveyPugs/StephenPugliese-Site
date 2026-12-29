@@ -2,6 +2,12 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.5.1] - 2026-12-29
+
+### Fixed
+
+- add a custom 404 page
+
 ## [1.5.0] - 2026-12-23
 
 ### Added
