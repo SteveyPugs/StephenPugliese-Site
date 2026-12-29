@@ -10,17 +10,18 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 >
   <section class="wrap not-found" aria-labelledby="not-found-heading">
     <div class="mug-card">
+      <!-- Center the mug body (x = 68.5), not the asymmetric handle. -->
       <svg
         class="coffee-mug"
-        viewBox="0 0 172 150"
+        viewBox="-30.5 0 198 150"
         role="img"
         aria-labelledby="mug-title"
         xmlns="http://www.w3.org/2000/svg"
       >
         <title id="mug-title">Coffee mug that reads: It worked on my machine.</title>
-        <ellipse cx="76" cy="138" rx="60" ry="6" fill="var(--line)" />
+        <ellipse cx="68.5" cy="138" rx="60" ry="6" fill="var(--line)" />
         <path
-          d="M43 25 Q32 15 43 5 M66 25 Q55 15 66 5 M89 25 Q78 15 89 5"
+          d="M48 25 Q37 15 48 5 M71 25 Q60 15 71 5 M94 25 Q83 15 94 5"
           fill="none"
           stroke="var(--muted)"
           stroke-width="3"
@@ -34,13 +35,13 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           stroke-width="9"
         ></path>
         <g fill="#fff" font-weight="bold" text-anchor="middle" font-size="12.5">
-          <text x="68" y="66">
+          <text x="68.5" y="66">
             IT WORKED
           </text>
-          <text x="68" y="83">
+          <text x="68.5" y="83">
             ON MY
           </text>
-          <text x="68" y="100">
+          <text x="68.5" y="100">
             MACHINE.
           </text>
         </g>
@@ -71,7 +72,7 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     aspect-ratio: 1;
     display: grid;
     place-items: center;
-    padding: 28px;
+    padding: 28px 16px;
     border: 1px solid var(--line);
     border-radius: 24px;
     background: var(--surface);
