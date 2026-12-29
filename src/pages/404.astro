@@ -9,42 +9,43 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   noindex
 >
   <section class="wrap not-found" aria-labelledby="not-found-heading">
-    <p class="error-code">404</p>
-    <svg
-      class="coffee-mug"
-      viewBox="0 0 160 150"
-      role="img"
-      aria-labelledby="mug-title"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <title id="mug-title">Coffee mug that reads: It worked on my machine.</title>
-      <ellipse cx="76" cy="138" rx="60" ry="6" fill="var(--line)" />
-      <path
-        d="M43 25 Q32 15 43 5 M66 25 Q55 15 66 5 M89 25 Q78 15 89 5"
-        fill="none"
-        stroke="var(--muted)"
-        stroke-width="3"
-        stroke-linecap="round"
-      ></path>
-      <path d="M18 34 H119 V112 Q119 133 98 133 H39 Q18 133 18 112 Z" fill="#122038"></path>
-      <path
-        d="M119 45 H134 Q153 45 151 67 Q148 91 119 91"
-        fill="none"
-        stroke="#122038"
-        stroke-width="9"
-      ></path>
-      <g fill="#fff" font-weight="bold" text-anchor="middle" font-size="12.5">
-        <text x="68" y="66">
-          IT WORKED
-        </text>
-        <text x="68" y="83">
-          ON MY
-        </text>
-        <text x="68" y="100">
-          MACHINE.
-        </text>
-      </g>
-    </svg>
+    <div class="mug-card">
+      <svg
+        class="coffee-mug"
+        viewBox="0 0 172 150"
+        role="img"
+        aria-labelledby="mug-title"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title id="mug-title">Coffee mug that reads: It worked on my machine.</title>
+        <ellipse cx="76" cy="138" rx="60" ry="6" fill="var(--line)" />
+        <path
+          d="M43 25 Q32 15 43 5 M66 25 Q55 15 66 5 M89 25 Q78 15 89 5"
+          fill="none"
+          stroke="var(--muted)"
+          stroke-width="3"
+          stroke-linecap="round"
+        ></path>
+        <path d="M18 34 H119 V112 Q119 133 98 133 H39 Q18 133 18 112 Z" fill="#122038"></path>
+        <path
+          d="M119 45 H134 Q153 45 151 67 Q148 91 119 91"
+          fill="none"
+          stroke="#122038"
+          stroke-width="9"
+        ></path>
+        <g fill="#fff" font-weight="bold" text-anchor="middle" font-size="12.5">
+          <text x="68" y="66">
+            IT WORKED
+          </text>
+          <text x="68" y="83">
+            ON MY
+          </text>
+          <text x="68" y="100">
+            MACHINE.
+          </text>
+        </g>
+      </svg>
+    </div>
     <h1 id="not-found-heading">Well, this is awkward.</h1>
     <p class="lead">The page you're looking for seems to have gone missing.</p>
     <a href={root} class="primary">
@@ -65,16 +66,21 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     padding-block: clamp(48px, 8vw, 96px);
   }
 
-  .error-code {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    line-height: 1;
-    font-weight: 750;
-    letter-spacing: -0.06em;
-    color: var(--accent);
+  .mug-card {
+    width: min(100%, 236px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
   }
 
   .coffee-mug {
-    width: clamp(150px, 24vw, 205px);
+    display: block;
+    width: 100%;
     height: auto;
     overflow: visible;
     filter: drop-shadow(0 8px 10px #12203818);
