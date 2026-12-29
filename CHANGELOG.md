@@ -2,6 +2,12 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.5.2] - 2026-12-29
+
+### Fixed
+
+- simplify the 404 page
+
 ## [1.5.1] - 2026-12-29
 
 ### Fixed
