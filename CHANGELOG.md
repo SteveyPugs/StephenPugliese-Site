@@ -2,6 +2,12 @@
 
 All notable changes to this website are recorded here. Versions follow semantic versioning.
 
+## [1.5.4] - 2026-12-31
+
+### Fixed
+
+- publish New Tools, Same Human Needs
+
 ## [1.5.3] - 2026-12-29
 
 ### Fixed
