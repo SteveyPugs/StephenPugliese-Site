@@ -2,10 +2,12 @@
   "version": 1,
   "posts": {
     "new-tools-same-human-needs": {
-      "status": "pending",
+      "status": "notified",
       "mode": "assisted",
       "commit": "6d14691bc822427e01993cc21397a240aeb53179",
-      "reservedAt": "2027-01-01T05:01:19.481Z"
+      "reservedAt": "2027-01-01T05:01:19.481Z",
+      "notifiedAt": "2027-01-01T05:01:21.911Z",
+      "id": "issue:21"
     }
   }
 }
